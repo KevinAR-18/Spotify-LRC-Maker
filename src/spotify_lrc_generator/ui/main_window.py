@@ -442,7 +442,8 @@ class MainWindow(QMainWindow):
         self.current_index = index
         self._record_state()
         self._refresh_row_timestamp(index)
-        self._set_active_line(index)
+        # The row's own button was clicked, so don't move it from under the pointer.
+        self._set_active_line(index, scroll=False)
 
     def clear_line_timestamp(self, index: int) -> None:
         if not 0 <= index < len(self.lines) or self.lines[index].timestamp_ms is None:
@@ -492,7 +493,7 @@ class MainWindow(QMainWindow):
         if not 0 <= index < len(self.lines) or self.lines[index].timestamp_ms is None:
             return
         self.current_index = index
-        self._set_active_line(index)
+        self._set_active_line(index, scroll=False)
         self._run_media_command(lambda: media_session.play_from(self.lines[index].timestamp_ms or 0), f"Preview line {index + 1}")
 
     def quality_check(self) -> bool:
@@ -688,6 +689,8 @@ class MainWindow(QMainWindow):
             self.rows_layout.addWidget(row)
             self.row_widgets.append(row)
         self.rows_layout.addStretch()
+        # New rows have no geometry until Qt has shown and laid them out.
+        QTimer.singleShot(0, self._scroll_to_active_row)
 
     def _build_lyric_row(self, index: int, line: LyricLine) -> QFrame:
         row = QFrame()
@@ -744,7 +747,7 @@ class MainWindow(QMainWindow):
         if 0 <= index < len(self.time_labels):
             self.time_labels[index].setText(format_position(self.lines[index].timestamp_ms))
 
-    def _set_active_line(self, index: int) -> None:
+    def _set_active_line(self, index: int, scroll: bool = True) -> None:
         if not 0 <= index < len(self.lines):
             return
         self.current_index = index
@@ -752,6 +755,21 @@ class MainWindow(QMainWindow):
             row.setProperty("active", row_index == index)
             row.style().unpolish(row)
             row.style().polish(row)
+        if scroll:
+            self._scroll_to_active_row()
+
+    def _scroll_to_active_row(self) -> None:
+        if not 0 <= self.current_index < len(self.row_widgets):
+            return
+        row = self.row_widgets[self.current_index]
+        height = self.scroll_area.viewport().height()
+        # Keep a neighbouring row in view, as far as the viewport has room for one.
+        margin = min(row.height() + self.rows_layout.spacing(), max(0, height - row.height()) // 2)
+        # Not ensureWidgetVisible: it ignores the margin while the row itself is still in view.
+        bar = self.scroll_area.verticalScrollBar()
+        lowest = row.y() + row.height() + margin - height
+        highest = row.y() - margin
+        bar.setValue(min(max(bar.value(), lowest), highest))
 
     def _next_unstamped_index(self) -> int | None:
         for index in range(self.current_index, len(self.lines)):
