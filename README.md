@@ -48,7 +48,7 @@ Start Spotify Desktop and play a track before opening the timestamp screen. The 
 1. Choose **New LRC**, open an existing file, drop an `.lrc` / `.txt` file onto the app, or optionally import from LRCLIB.
 2. Edit lyric text. Existing matching lines preserve their timestamps.
 3. Set an optional capture offset, then continue to timestamp mode.
-4. Press `Space` to stamp the next unstamped line. Use per-line controls or **Shift all** to correct timing.
+4. Press `Space` to stamp the next unstamped line. The list scrolls to keep the active line in view. Use per-line controls or **Shift all** to correct timing.
 5. Run **Quality Check**, then save. Unstamped lines are intentionally omitted from the exported LRC after confirmation.
 
 ## Keyboard Shortcuts
@@ -76,7 +76,7 @@ Use the included build script from a prepared virtual environment:
 build.bat
 ```
 
-The executable is created at `dist\Spotify LRC Maker.exe`.
+The executable is created at `dist\Spotify LRC Maker.exe`. Release notes are in [docs/releases](docs/releases).
 
 ## Development And Tests
 
