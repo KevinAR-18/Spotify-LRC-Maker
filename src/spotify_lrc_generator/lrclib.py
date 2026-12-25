@@ -33,7 +33,7 @@ def search(track_name: str, artist_name: str, duration_seconds: float | None = N
         return []
     request = Request(
         f"{API_URL}?{urlencode({'track_name': track_name.strip(), 'artist_name': artist_name.strip()})}",
-        headers={"User-Agent": "Spotify-LRC-Maker/1.2.0 (desktop lyric editor)"},
+        headers={"User-Agent": "Spotify-LRC-Maker/1.3.0 (desktop lyric editor)"},
     )
     try:
         with urlopen(request, timeout=10) as response:
