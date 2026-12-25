@@ -2,6 +2,28 @@
 
 Spotify LRC Maker is a Windows desktop editor for creating and correcting line-synced `.lrc` lyric files while following Spotify Desktop playback. It reads the local Windows media session, so normal timestamping does not require Spotify credentials or a login flow.
 
+## Preview
+
+From plain lyrics to a saved `.lrc` file in three steps. The clips show the app's own interface with simulated Spotify playback (sped up) and sample lyrics written for this demo.
+
+### Write the Lyrics
+
+Start a new LRC, type or paste one lyric per line, then continue to timestamp mode.
+
+![Animated preview of creating a new LRC and entering lyrics](assets/screenshots/write-lyrics.gif)
+
+### Stamp While the Song Plays
+
+Press `Space` as each line is sung to capture its timestamp.
+
+![Animated preview of stamping lyric lines with the Space key during playback](assets/screenshots/timestamp-mode.gif)
+
+### Fine-Tune, Check, and Save
+
+Nudge single lines, shift every timestamp at once, run **Quality Check**, and save.
+
+![Animated preview of adjusting timestamps, running Quality Check, and saving the LRC file](assets/screenshots/fine-tune-and-save.gif)
+
 ## Requirements
 
 - Windows 10 or Windows 11.
