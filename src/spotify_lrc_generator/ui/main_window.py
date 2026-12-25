@@ -282,7 +282,13 @@ class MainWindow(QMainWindow):
         layout.addWidget(self.scroll_area, 1)
         layout.addLayout(stamp_controls)
         layout.addWidget(playback)
+        self._keep_space_for_stamping(page)
         return page
+
+    def _keep_space_for_stamping(self, parent: QWidget) -> None:
+        # A focused button takes Space for itself, so clicking one must not focus it. Tab still can.
+        for button in parent.findChildren(QPushButton):
+            button.setFocusPolicy(Qt.TabFocus)
 
     def _connect_actions(self) -> None:
         self.new_button.clicked.connect(self.start_new_lrc)
@@ -351,6 +357,8 @@ class MainWindow(QMainWindow):
         self.locked_track = self._track_key() if self.last_state.available else None
         self._render_rows()
         self.stack.setCurrentWidget(self.stamp_page)
+        # Switching pages would otherwise focus Back, and the first Space would leave the screen.
+        self.scroll_area.setFocus()
         self.statusBar().showMessage("Press Space to stamp the selected or next unstamped lyric.")
 
     def _editor_changed(self) -> None:
@@ -736,6 +744,7 @@ class MainWindow(QMainWindow):
         for widget in (clear, controls, preview, lyric):
             row_layout.addWidget(widget)
         row_layout.setStretch(3, 1)
+        self._keep_space_for_stamping(row)
         return row
 
     def _small_button(self, text: str) -> QPushButton:
